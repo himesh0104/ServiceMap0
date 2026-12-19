@@ -202,4 +202,45 @@ describe('ServiceMap0 REST API (integration with MongoDB)', () => {
     assert.equal(postDeleteIncidents.status, 200);
     assert.equal(postDeleteIncidents.body.data.length, 0);
   });
+
+  it('rejects null/non-object feature steps and malformed payloads with HTTP 400 instead of 500', async () => {
+    const cases = [
+      {
+        label: 'feature flow with null step',
+        path: '/api/features',
+        payload: { name: 'Bad', owner: 'Me', steps: [null] },
+      },
+      {
+        label: 'feature flow with primitive step',
+        path: '/api/features',
+        payload: { name: 'Bad', owner: 'Me', steps: ['not-an-object'] },
+      },
+      {
+        label: 'array payload on /api/services',
+        path: '/api/services',
+        payload: [],
+      },
+      {
+        label: 'array payload on /api/features',
+        path: '/api/features',
+        payload: [],
+      },
+      {
+        label: 'array payload on /api/incidents',
+        path: '/api/incidents',
+        payload: [],
+      },
+    ];
+
+    for (const tc of cases) {
+      const res = await api(tc.path, {
+        method: 'POST',
+        body: JSON.stringify(tc.payload),
+      });
+      assert.equal(res.status, 400, `${tc.label}: expected 400, got ${res.status}`);
+      assert.equal(res.body.success, false, `${tc.label}: expected success=false`);
+      assert.equal(typeof res.body.error?.message, 'string', `${tc.label}: expected error message`);
+      assert.ok(res.body.error.message.length > 0, `${tc.label}: error message must be non-empty`);
+    }
+  });
 });
