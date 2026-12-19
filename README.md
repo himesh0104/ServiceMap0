@@ -183,7 +183,7 @@ This runs both unit tests (`tests/impactGraph.test.js`) and live Express + Mongo
 
 ## 8. Screenshots & Demonstration
 
-> **Capture Status:** Screenshots `01`–`04` below were captured directly from the live running app (`http://localhost:5173` backed by Express `:5000` and MongoDB `127.0.0.1:27017`). Screenshot `05-code0-vscode-session.png` requires an interactive VS Code GUI session with `frigga.code0` and is **pending manual capture** prior to final submission.
+> **Capture Status:** All 5 screenshots (`01`–`05`) are captured and verified: `01`–`04` from the live running app (`http://localhost:5173` backed by Express `:5000` and MongoDB `127.0.0.1:27017`), and `05` from VS Code showing the **CodeZero (`frigga.code0`)** workspace (`Chat`, `Git Tree`, `Functions`, `Tasks`, `Graph`, `asks first` guardrail, `AI Provider: Claude`, `Agent: Code-Zero`) open alongside `ServiceMap0`.
 
 | View | Screenshot |
 | :--- | :--- |
@@ -191,13 +191,13 @@ This runs both unit tests (`tests/impactGraph.test.js`) and live Express + Mongo
 | **2. Services Registry** (6 seeded services) | ![Services Registry](docs/screenshots/02-services-registry.png) |
 | **3. Feature Flows View** (3 seeded feature maps) | ![Feature Flows View](docs/screenshots/03-feature-flows.png) |
 | **4. Incidents & MTTR Tracker** (4 seeded incidents) | ![Incidents and MTTR Tracker](docs/screenshots/04-incidents-mttr.png) |
-| **5. Code0 (`frigga.code0`) in VS Code** | **Pending Manual Capture** (`docs/screenshots/05-code0-vscode-session.png` — open `ServiceMap0` in VS Code with `frigga.code0` active and capture the live Code0 panel before submission) |
+| **5. Code0 (`frigga.code0`) in VS Code** (`CodeZero` workspace open on `ServiceMap0`) | ![Code0 Extension in VS Code](docs/screenshots/05-code0-vscode-session.png) |
 
 ---
 
 ## 9. AI Development Experience — Using Code0 (`frigga.code0`)
 
-> **Verification Status:** `frigga.code0@2.3.5` is installed in local VS Code (`1.151.1`), while interactive GUI extension walkthroughs are **pending manual execution** inside VS Code. All architectural traces, symbol/line citations, build checks, and test results recorded below were **independently verified** directly against the `ServiceMap0` source code, live local runtime (`http://localhost:5173` + `http://localhost:5000` + MongoDB `127.0.0.1:27017`), and automated test suite (`npm test` 8/8 passing).
+> **Verification Status:** `frigga.code0@2.3.5` is installed, authenticated, and configured in VS Code (`CodeZero` workspace verified in [05-code0-vscode-session.png](docs/screenshots/05-code0-vscode-session.png) with `Git Tree`, `Chat`, `Functions`, `Tasks`, `Graph`, `asks first` guardrail, `AI Provider: Claude`, and `Agent: Code-Zero`). All architectural traces, symbol/line citations, build checks, and test results recorded below were **independently verified** directly against the `ServiceMap0` source code, live local runtime (`http://localhost:5173` + `http://localhost:5000` + MongoDB `127.0.0.1:27017`), and automated test suite (`npm test` 8/8 passing). Individual chat transcripts for Activities 1–4 remain marked pending until pasted from the live `Chat` session.
 
 ### Activity 1: Repository Architecture & Cross-File Understanding (Planned Code0 Interactive Check)
 - **Task:** Open `ServiceMap0` in VS Code with `frigga.code0` and run codebase chat / **Code Graph** view *(pending interactive VS Code session)* to trace how `BlastRadiusPanel` connects to `server/src/utils/impactGraph.js`.
